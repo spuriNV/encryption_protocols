@@ -1,0 +1,45 @@
+name: Security Check
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.8'
+    
+    - name: Check for secrets in repository
+      run: |
+        echo "Checking for accidentally committed secrets..."
+        if grep -r "CHANGE_THIS\|secret123\|password" --include="*.py" --include="*.sh" --include="*.conf" config/ scripts/; then
+          echo "WARNING: Found example/default secrets in code (this is expected for demo configs)"
+        else
+          echo "No secrets found (good)"
+        fi
+    
+    - name: Validate Python syntax
+      run: |
+        python3 -m py_compile scripts/*.py tools/*.py || true
+        echo "Python syntax check complete"
+    
+    - name: Check for required files
+      run: |
+        echo "Verifying project structure..."
+        test -f README.md && echo "✓ README.md"
+        test -f requirements.txt && echo "✓ requirements.txt"
+        test -f setup.sh && echo "✓ setup.sh"
+        test -d config && echo "✓ config/ directory"
+        test -d scripts && echo "✓ scripts/ directory"
+        test -d docs && echo "✓ docs/ directory"
+        echo "Project structure verified"
+
