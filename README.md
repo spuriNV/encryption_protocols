@@ -39,7 +39,12 @@ This project demonstrates secure communication using IPsec tunnels (VPN-like) an
 ```
 .
 ├── README.md                 # This file
+├── QUICKSTART.md             # Quick start guide
+├── LICENSE                   # MIT License
 ├── requirements.txt          # Python dependencies
+├── setup.sh                  # Automated setup script
+├── demo.sh                   # Interactive demonstration script
+├── .gitignore                # Git ignore patterns
 ├── config/                   # IPsec configuration files
 │   ├── ipsec.conf           # StrongSwan configuration
 │   ├── ipsec.secrets        # Pre-shared keys (template)
@@ -50,11 +55,17 @@ This project demonstrates secure communication using IPsec tunnels (VPN-like) an
 │   ├── traffic_generator.py # Generate test traffic
 │   └── wireshark_helper.py  # Wireshark analysis utilities
 ├── tools/                    # Helper tools
-│   └── analyze_capture.py   # Analyze pcap files
-└── docs/                     # Documentation
-    ├── SETUP.md             # Setup instructions
-    ├── ATTACKS.md           # Attack simulation guide
-    └── ANALYSIS.md          # Traffic analysis guide
+│   └── analyze_capture.py   # Advanced pcap analysis
+├── examples/                 # Example scripts
+│   ├── basic_test.py        # Basic IPsec test example
+│   └── capture_comparison.py # Capture comparison demo
+├── docs/                     # Documentation
+│   ├── SETUP.md             # Setup instructions
+│   ├── ATTACKS.md           # Attack simulation guide
+│   └── ANALYSIS.md          # Traffic analysis guide
+└── .github/                  # GitHub workflows
+    └── workflows/
+        └── security-check.yml # Security validation workflow
 ```
 
 ## Prerequisites
