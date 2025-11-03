@@ -134,7 +134,7 @@ Or use the analysis script:
 python3 tools/analyze_capture.py --files unencrypted.pcap encrypted.pcap
 ```
 
-## Cybersecurity Learning Objectives
+## Cybersecurity Objectives
 
 1. **Encryption Fundamentals**
    - Understand symmetric vs asymmetric encryption
@@ -156,21 +156,4 @@ python3 tools/analyze_capture.py --files unencrypted.pcap encrypted.pcap
    - Identifying encrypted vs unencrypted traffic
    - Protocol analysis and detection
 
-## Security Considerations
-
-⚠️ **Warning**: This project is for educational and demonstration purposes only.
-
-- Never use weak keys or default passwords in production
-- Follow proper key management practices
-- Regularly update encryption algorithms
-- Monitor and audit security configurations
-- Follow your organization's security policies
-
-## License
-
-This project is provided for educational purposes.
-
-## Contributing
-
-This is a demonstration project. Feel free to fork and modify for your own learning purposes.
 
